@@ -54,13 +54,13 @@ Program test
   Call a%set_data ( data )
 !
   Open ( newunit=LU, file='data01.stat', status='replace' )
-  Write ( unit=LU, fmt=* ) 'Mode  : ', a%get_mode()
-  Write ( unit=LU, fmt=* ) 'Median: ', a%get_median()
-  Write ( unit=LU, fmt=* ) 'Mean  : ', a%get_mean()
-  Write ( unit=LU, fmt=* ) 'Var   : ', a%get_variance()
-  Write ( unit=LU, fmt=* ) 'STD   : ', a%get_std_dev()
-  Write ( unit=LU, fmt=* ) 'Skew  : ', a%get_skewness()
-  Write ( unit=LU, fmt=* ) 'Kurt  : ', a%get_kurtosis()
+  Write ( unit=LU, fmt=2 ) 'Mode  : ', a%get_mode()
+  Write ( unit=LU, fmt=2 ) 'Median: ', a%get_median()
+  Write ( unit=LU, fmt=2 ) 'Mean  : ', a%get_mean()
+  Write ( unit=LU, fmt=2 ) 'Var   : ', a%get_variance()
+  Write ( unit=LU, fmt=2 ) 'STD   : ', a%get_std_dev()
+  Write ( unit=LU, fmt=2 ) 'Skew  : ', a%get_skewness()
+  Write ( unit=LU, fmt=2 ) 'Kurt  : ', a%get_kurtosis()
   Close ( unit=LU )
 !
   If ( absolute_error ( expt1_mode,     a%get_mode()     ) .gt. tolerance ) Error Stop "Incorrect Mode"
@@ -95,13 +95,13 @@ Program test
   Call a%set_data ( data )
 !
   Open ( newunit=LU, file='data02.stat', status='replace' )
-  Write ( unit=LU, fmt=* ) 'Mode  : ', a%get_mode()
-  Write ( unit=LU, fmt=* ) 'Median: ', a%get_median()
-  Write ( unit=LU, fmt=* ) 'Mean  : ', a%get_mean()
-  Write ( unit=LU, fmt=* ) 'Var   : ', a%get_variance()
-  Write ( unit=LU, fmt=* ) 'STD   : ', a%get_std_dev()
-  Write ( unit=LU, fmt=* ) 'Skew  : ', a%get_skewness()
-  Write ( unit=LU, fmt=* ) 'Kurt  : ', a%get_kurtosis()
+  Write ( unit=LU, fmt=2 ) 'Mode  : ', a%get_mode()
+  Write ( unit=LU, fmt=2 ) 'Median: ', a%get_median()
+  Write ( unit=LU, fmt=2 ) 'Mean  : ', a%get_mean()
+  Write ( unit=LU, fmt=2 ) 'Var   : ', a%get_variance()
+  Write ( unit=LU, fmt=2 ) 'STD   : ', a%get_std_dev()
+  Write ( unit=LU, fmt=2 ) 'Skew  : ', a%get_skewness()
+  Write ( unit=LU, fmt=2 ) 'Kurt  : ', a%get_kurtosis()
   Close ( unit=LU )
 !
   If ( absolute_error ( expt2_mode,     a%get_mode()     ) .gt. tolerance ) Error Stop "Incorrect Mode"
@@ -132,7 +132,8 @@ Program test
 !
   print *,"Test passed."
 !
-1 Format ( :, 1000(1pe24.15,','),1pe24.15 )
+1 Format ( :, 1000(1pe23.14,','),1pe23.14 )
+2 Format ( a, 1pe23.14 )
 !
 Contains
 

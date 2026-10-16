@@ -6,12 +6,9 @@ Contains
 !
   Module Procedure Statistical_Mode
 !
-     Use sort_data_mod
-!
      Integer(KIND=ikind)                            :: N, Nf
      Real(KIND=rkind)                               :: freq
      Real(KIND=rkind),    Allocatable, Dimension(:) :: xcopy, freq_data
-     Type ( Sort_Data )                             :: SD
 !
     If ( Present(pct_freq) ) Then
        freq = pct_freq / 100.0_rkind
@@ -23,9 +20,7 @@ Contains
 print '(a)', 'The mode has not been implemented yet'
 N = 0
     If ( N .ne. 0 ) Then
-       Allocate ( xcopy(N), source=this%data )
-       Call SD%sort_data ( xcopy )
-       
+       mode = Huge ( mode )
     Else
        mode = Huge ( mode )
     End If
