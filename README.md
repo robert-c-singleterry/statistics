@@ -96,4 +96,5 @@ No extra testing needed.
 
 # Left to do
 
-1. implement the mode for no frequency % and for a frequency %
+1. make all functions!
+2. implement the mode for no frequency % and for a frequency %
