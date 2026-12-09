@@ -1,6 +1,6 @@
 # Description
 
-This project takes a 1D array of data and determines the mode (not implemented yet), median, mean, variance, standard deviation, skewness, and kurtosis of that data (the mode, median, standard deviation, and the first through fourth moments). These data do not manipulate the input array.
+This project takes a 1D array of data and determines the mode (not implemented yet), median, mean, variance, standard deviation, skewness, and kurtosis of that data (the mode, median, standard deviation, and the first through fourth moments). These data do not manipulate the input array.  Calling the values multiple times DO NOT recalcualte the data but just pull the answer that was calculated the first time.
 
 A running average routine exists that can be reset if necessary.
 
@@ -10,6 +10,13 @@ Objects created
 - Statistical_Data
 
 Public functions
+- set_data ( array )
+   * data   - rkind, dimen(:): the data to perform the analyses on
+   * Result - logical: .true. if successful, .false. if an error
+- clear_data ( )
+   * Result - logical: .true. if successful, .false. if an error
+- Reset_Running_Average ( )
+   * Result - logical: .true. if successful, .false. if an error
 - get_data ( d )
    * d      - ikind: the index into the data wanted
    * Result - rkind: the scalar data at index d
@@ -43,15 +50,13 @@ Public functions
    * array  - rkind, dimen(:): an array of values that are the next to average
    * Result - rkind: the new average
 - get_N ()
-   * Result - ikind: the number of values used in the average
+   * Result - ikind: the number of values used in the running average
 
 Public subroutines
-- set_data ( array )
-   * data - rkind, dimen(:): the data to perform the analyses on
-- clear_data ( )
-- Reset_Running_Average ( )
+- none
 
 Public data
+- none
 
 # Use
 
@@ -66,7 +71,7 @@ Type ( Statistical_Data )                   :: SD
 !
 ! allocate and fill data_array
 !
-Call SD%set_data ( data_array )
+If ( .not. SD%set_data ( data_array ) ) Error Stop
 ans = SD%get_mode ()
 ans = SD%get_median ()
 ans = SD%get_mean ()
@@ -75,14 +80,14 @@ ans = SD%get_variance ()
 ans = SD%get_skewness ()
 ans = SD%get_kurtosis ()
 array = SD%get_data ()
-Call SD%clear_data ()
+If ( .not. SD%clear_data () ) Error Stop
 !
 ! allocate and fill data_array and data_element
 !
 ans = SD%get_runave ( data_array )
 ans = SD%get_runave ( data_element )
 ians = SD%get_N ()
-Call Reset_Running_Average ()
+If ( .not. Reset_Running_Average () ) Error Stop
 ```
 
 # Called Objects
@@ -92,9 +97,9 @@ Call Reset_Running_Average ()
 
 # Testing
 
-No extra testing needed.
+Extra testing needed.  Only testing the outcome of the algorithms against what it produces.  Need to put the algorithms in the test.f90 program.
 
 # Left to do
 
-1. make all functions!
+1. calcualte all values from the data in the test.f90 program
 2. implement the mode for no frequency % and for a frequency %
