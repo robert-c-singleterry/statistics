@@ -61,10 +61,11 @@ Module statistical_data_mod
 !
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 !
-     Module Subroutine Reset_Running_Average ( this )
+     Module Function Reset_Running_Average ( this ) Result ( Success )
        Implicit None
        Class ( Statistical_Data ), Intent(inout) :: this
-     End Subroutine Reset_Running_Average
+       Logical                                   :: Success
+     End Function Reset_Running_Average
 !
      Module Function Running_Average_Element ( this, XN ) Result ( ave )
        Implicit None
@@ -80,10 +81,10 @@ Module statistical_data_mod
        Real(KIND=rkind)                              :: ave
      End Function Running_Average_Array
 !
-     Module Function get_N ( this ) Result ( N )
+     Module Pure Function get_N ( this ) Result ( N )
        Implicit None
-       Class ( Statistical_Data ), Intent(inout) :: this
-       Integer(KIND=ikind)                       :: N
+       Class ( Statistical_Data ), Intent(in) :: this
+       Integer(KIND=ikind)                    :: N
      End Function get_N
 !
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
@@ -139,27 +140,29 @@ Module statistical_data_mod
 !
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 !
-     Module Subroutine set_data ( this, array )
+     Module Function set_data ( this, array ) Result ( Success )
        Implicit None
        Class ( Statistical_Data ),     Intent(inout) :: this
        Real(KIND=rkind), Dimension(:), Intent(in)    :: array
-     End Subroutine set_data
+       Logical                                       :: Success
+     End Function  set_data
 !
-     Module Subroutine clear_data ( this )
+     Module Function clear_data ( this ) Result ( Success )
        Implicit None
        Class ( Statistical_Data ), Intent(inout) :: this
-     End Subroutine clear_data
+       Logical                                   :: Success
+     End Function clear_data
 !
-     Module Function get_elemental_data ( this, d ) Result ( data )
+     Module Pure Function get_elemental_data ( this, d ) Result ( data )
        Implicit None
-       Class ( Statistical_Data ), Intent(inout) :: this
-       Integer(KIND=ikind),        Intent(in)    :: d
-       Real   (KIND=rkind)                       :: data
+       Class ( Statistical_Data ), Intent(in) :: this
+       Integer(KIND=ikind),        Intent(in) :: d
+       Real   (KIND=rkind)                    :: data
      End Function get_elemental_data
 !
-     Module Function get_array_data ( this ) Result ( data )
+     Module Pure Function get_array_data ( this ) Result ( data )
        Implicit None
-       Class ( Statistical_Data ), Intent(inout)   :: this
+       Class ( Statistical_Data ),      Intent(in) :: this
        Real(KIND=rkind), Allocatable, Dimension(:) :: data
      End Function get_array_data
 !

@@ -7,20 +7,26 @@ Contains
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 !
   Module Procedure set_data
+     Success = .false.
      If ( Allocated ( this%data ) ) Then
-        Error Stop "set_data: Data Vector already allocated"
+        Write ( *, '(a)' ) 'set_data: Data Vector already allocated - execute clear_data first'
+        Return
      End If
      Allocate ( this%data(Size(array)), source = array )
+     Success = .true.
   End Procedure set_data
 !
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 !
   Module Procedure clear_data
 !
+     Success = .false.
+!
      If ( Allocated ( this%data ) ) Then
         Deallocate ( this%data )
      Else
-        Error Stop "clear_data: Data Vector was not allocated"
+        Write ( *, '(a)' ) 'clear_data: Data Vector was not allocated - execute set_data first'
+        Return
      End If
 !
      this%median    = 0.0_rkind
@@ -36,6 +42,8 @@ Contains
      this%Dstd_dev  = .false.
      this%Dskewness = .false.
      this%Dkurtosis = .false.
+!
+     Success = .true.
 !
   End Procedure clear_data
 !
