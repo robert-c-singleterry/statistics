@@ -10,10 +10,9 @@ name = "test"
 source-dir = "test"
 main = "test.f90"
 
-
 [dependencies]
 kind_parameters  = { git = "git@gitlab.com:robert.singleterry-group/kind_parameters.git"  }
 sort             = { git = "git@gitlab.com:robert.singleterry-group/sort.git"             }
 
 [dev-dependencies]
-my_random_number = { git = "git@gitlab.com:robert.singleterry-group/my_random_number.git" }
+box_muller       = { git = "git@gitlab.com:robert.singleterry-group/box_muller.git"       }

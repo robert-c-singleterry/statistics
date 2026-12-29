@@ -1,3 +1,8 @@
-The mode has not been implemented yet
-The mode has not been implemented yet
+Performing the MathCAD verified results for Impure/Sample
+Performing the MathCAD verified results for Impure/Population
+Performing the MathCAD verified results for Pure/Sample
+Performing the MathCAD verified results for Pure/Population
+Performing the Gaussian distribution with mean= 5.0 and sd=0.4 (Sample only)
+Performing the Gaussian distribution with mean=14.0 and sd=5.0 (Sample only)
+Performing the running average
  Test passed.
